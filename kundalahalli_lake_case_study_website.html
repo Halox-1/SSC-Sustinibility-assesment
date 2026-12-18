@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kundalahalli Lake Case Study | Urban Lake Restoration &amp; Water Security</title>
+
+  <!-- Google Fonts: Inter & Merriweather -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,700;0,900;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome for crisp iconography -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            lake: '#0F4C5C',
+            'lake-dark': '#093440',
+            wetland: '#2E7D6B',
+            'wetland-light': '#E6F2EF',
+            mist: '#F6FAF9',
+            alert: '#D97706',
+            'alert-light': '#FEF3C7',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Merriweather', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Chart.js for interactive data visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    /* Subtle pulsing animation for StoryMap hotspots */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      70% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(0.95); opacity: 0; }
+    }
+    .hotspot-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+    .hotspot-group {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .hotspot-group:hover {
+      filter: drop-shadow(0 4px 8px rgba(15, 76, 92, 0.35));
+    }
+  </style>
+</head>
+<body class="bg-mist text-slate-800 font-sans antialiased selection:bg-wetland selection:text-white">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <a href="#overview" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-lg bg-lake text-white flex items-center justify-center shadow-sm group-hover:bg-wetland transition-colors">
+            <i class="fa-solid fa-water text-sm"></i>
+          </div>
+          <div>
+            <span class="font-serif font-bold text-lake text-base sm:text-lg block leading-tight">Kundalahalli Lake</span>
+            <span class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold block">Geo-Inquiry Case Study</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-1">
+          <a href="#overview" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-lake hover:bg-mist transition-colors">Overview</a>
+          <a href="#inquiry" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-lake hover:bg-mist transition-colors">Inquiry</a>
+          <a href="#research" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-lake hover:bg-mist transition-colors">Research &amp; Method</a>
+          <a href="#storymap" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-lake hover:bg-mist transition-colors">Interactive StoryMap</a>
+          <a href="#findings" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-lake hover:bg-mist transition-colors">Findings &amp; Data</a>
+          <a href="#analysis" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-lake hover:bg-mist transition-colors">Analysis &amp; Sources</a>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" aria-label="Toggle Navigation" class="lg:hidden p-2.5 rounded-lg text-slate-600 hover:bg-mist hover:text-lake focus:outline-none">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1 shadow-md">
+      <a href="#overview" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-mist hover:text-lake">Overview</a>
+      <a href="#inquiry" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-mist hover:text-lake">Inquiry</a>
+      <a href="#research" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-mist hover:text-lake">Research &amp; Method</a>
+      <a href="#storymap" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-mist hover:text-lake">Interactive StoryMap</a>
+      <a href="#findings" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-mist hover:text-lake">Findings &amp; Data</a>
+      <a href="#analysis" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-mist hover:text-lake">Analysis &amp; Sources</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================
+         SECTION 1: HERO SECTION
+    =========================================== -->
+    <section id="overview" class="relative overflow-hidden bg-gradient-to-br from-lake-dark via-lake to-wetland text-white pt-16 pb-20 lg:pt-24 lg:pb-28">
+      <!-- Subtle decorative background pattern -->
+      <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl">
+          <!-- Badge -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs sm:text-sm font-semibold tracking-wide text-emerald-100 mb-6">
+            <i class="fa-solid fa-location-dot text-amber-300"></i>
+            <span>Sustainability Geo-Inquiry Case Study &bull; East Bengaluru</span>
+          </div>
+
+          <!-- Title -->
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight mb-6">
+            Rejuvenating Kundalahalli Lake
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-lg sm:text-xl text-teal-50/90 leading-relaxed max-w-3xl mb-8">
+            Exploring how sewage diversion, constructed bio-remediation wetlands, and community-led rainwater harvesting improve water quality and groundwater recharge in Whitefield, Bengaluru.
+          </p>
+
+          <!-- UN SDG Pills -->
+          <div class="flex flex-wrap items-center gap-3 mb-12">
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-500/20 border border-sky-300/30 text-sm font-medium text-sky-100">
+              <i class="fa-solid fa-droplet text-sky-300"></i>
+              SDG 6: Clean Water &amp; Sanitation
+            </span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/20 border border-amber-300/30 text-sm font-medium text-amber-100">
+              <i class="fa-solid fa-city text-amber-300"></i>
+              SDG 11: Sustainable Cities &amp; Communities
+            </span>
+          </div>
+        </div>
+
+        <!-- Key Hero Impact Strip (4 Stat Highlights) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition-colors">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-teal-200">Suspended Solids</span>
+              <i class="fa-solid fa-filter text-emerald-300"></i>
+            </div>
+            <p class="font-serif text-3xl sm:text-4xl font-bold text-white mb-1">62%</p>
+            <p class="text-xs sm:text-sm text-teal-100/90">Reduction in Total Suspended Solids (TSS)</p>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition-colors">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-teal-200">Dissolved Oxygen</span>
+              <i class="fa-solid fa-wind text-sky-300"></i>
+            </div>
+            <p class="font-serif text-3xl sm:text-4xl font-bold text-white mb-1">&lt;1.5 &rarr; 4.8</p>
+            <p class="text-xs sm:text-sm text-teal-100/90">mg/L Dissolved Oxygen Improvement</p>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition-colors">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-teal-200">Aquifer Recharge</span>
+              <i class="fa-solid fa-arrow-up-from-water-pump text-emerald-300"></i>
+            </div>
+            <p class="font-serif text-3xl sm:text-4xl font-bold text-white mb-1">35–50 ft</p>
+            <p class="text-xs sm:text-sm text-teal-100/90">Rise in Groundwater Table (74% of homes within 500m)</p>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition-colors">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-teal-200">Tanker Savings</span>
+              <i class="fa-solid fa-truck-droplet text-amber-300"></i>
+            </div>
+            <p class="font-serif text-3xl sm:text-4xl font-bold text-white mb-1">20–30%</p>
+            <p class="text-xs sm:text-sm text-teal-100/90">Drop in Post-Monsoon Water Tanker Costs</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 2: LOCAL CONTEXT & URBAN WATER PARADOX
+    =========================================== -->
+    <section class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-wetland">Local Context &amp; Personal Concern</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-lake mt-2 mb-4">The Urban Water Paradox in Whitefield</h2>
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+          Living and studying in the Whitefield/ITPL tech corridor of East Bengaluru reveals a stark seasonal contrast: severe water shortages and dependence on expensive private water tankers in summer, followed by localized urban flooding during the monsoon.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Narrative Card -->
+        <div class="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+          <div class="w-12 h-12 rounded-xl bg-amber-50 text-alert flex items-center justify-center mb-5">
+            <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-slate-900 mb-3">From Cascading Networks to Isolated Basins</h3>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
+            Rapid urban expansion in Bengaluru transformed historically interconnected, cascading lake networks into isolated waterbodies. Many lakes now suffer from untreated municipal sewage influx through <em>rajakaluves</em> (stormwater drains), encroachment, and heavy solid waste tipping.
+          </p>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Kundalahalli Lake is a critical freshwater wetland in this immediate neighborhood. While civic initiatives led by <strong>Whitefield Rising</strong> and <strong>MAPSAS</strong> have spearheaded restoration, surrounding communities still navigate declining borewell levels and periodic water quality challenges.
+          </p>
+        </div>
+
+        <!-- Stakeholder Priorities Cards -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <!-- Residents & Apartments -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 hover:border-wetland/40 transition-colors">
+            <div class="w-10 h-10 rounded-lg bg-wetland-light text-wetland flex items-center justify-center mb-4">
+              <i class="fa-solid fa-building-user text-lg"></i>
+            </div>
+            <h4 class="font-bold text-slate-900 text-lg mb-2">Residents &amp; Apartments</h4>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Primary concerns center on reliable <strong>borewell recharge</strong> and lowering heavy household expenditure on private water tankers during dry months.
+            </p>
+          </div>
+
+          <!-- Shopkeepers & Street Vendors -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 hover:border-wetland/40 transition-colors">
+            <div class="w-10 h-10 rounded-lg bg-sky-50 text-lake flex items-center justify-center mb-4">
+              <i class="fa-solid fa-store text-lg"></i>
+            </div>
+            <h4 class="font-bold text-slate-900 text-lg mb-2">Shopkeepers &amp; Street Vendors</h4>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Local commercial stakeholders prioritize <strong>monsoon flood mitigation</strong> along adjoining roads and <strong>odor reduction</strong> from stagnant drains.
+            </p>
+          </div>
+
+          <!-- Infrastructure Challenge -->
+          <div class="sm:col-span-2 bg-amber-50/70 rounded-2xl p-6 border border-amber-200/80 flex flex-col sm:flex-row gap-4 items-start">
+            <div class="w-10 h-10 rounded-lg bg-amber-100 text-alert flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-faucet-drip text-lg"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-lg mb-1">The Infrastructure Lag Challenge</h4>
+              <p class="text-slate-700 text-sm leading-relaxed">
+                Public infrastructure in Bengaluru often lags behind rapid residential and commercial growth. Community feedback highlights that <strong>sewage lines frequently leak or overflow into stormwater channels</strong> during heavy rains—making it essential to bridge physical ecological restoration (sewage diversion &amp; constructed wetlands) with practical human outcomes (groundwater recovery &amp; stewardship).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 3: EVOLUTION OF THE GEO-INQUIRY QUESTION
+    =========================================== -->
+    <section id="inquiry" class="py-16 lg:py-24 bg-white border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-wetland">Refining the Research Focus</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-lake mt-2 mb-4">Evolution of the Geo-Inquiry Question</h2>
+          <p class="text-slate-600 text-base sm:text-lg">
+            Narrowing a broad urban sustainability concern into a spatially bounded, measurable, and actionable geographic inquiry.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+          <!-- Initial Question -->
+          <div class="bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-alert text-xs font-bold uppercase tracking-wider mb-5">
+                <i class="fa-solid fa-circle-xmark"></i>
+                Initial Proposed Question
+              </div>
+              <blockquote class="font-serif text-xl sm:text-2xl text-slate-700 italic leading-relaxed mb-6">
+                &ldquo;How can lake pollution in Whitefield, Bengaluru be reduced to improve local water security?&rdquo;
+              </blockquote>
+              <p class="text-sm text-slate-600 mb-5">
+                <strong>Criteria Assessment:</strong> This initial question did not meet geo-inquiry criteria and required targeted modification.
+              </p>
+            </div>
+
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Why Modification Was Necessary:</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg bg-white border border-amber-200 text-amber-800 text-xs font-semibold">Too Broad</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white border border-amber-200 text-amber-800 text-xs font-semibold">Lacked Spatial Boundaries</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white border border-amber-200 text-amber-800 text-xs font-semibold">No Measurable Parameters</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white border border-amber-200 text-amber-800 text-xs font-semibold">No Specific Interventions</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Final Refined Question -->
+          <div class="bg-gradient-to-br from-lake to-wetland text-white rounded-2xl p-6 sm:p-8 shadow-lg flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute top-4 right-4 opacity-10">
+              <i class="fa-solid fa-compass text-8xl"></i>
+            </div>
+            <div class="relative z-10">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/30 text-emerald-100 text-xs font-bold uppercase tracking-wider mb-5">
+                <i class="fa-solid fa-circle-check"></i>
+                Final Refined Geo-Inquiry Question
+              </div>
+              <blockquote class="font-serif text-xl sm:text-2xl text-white font-bold leading-relaxed mb-6">
+                &ldquo;To what extent do sewage diversion interventions and community-led rainwater harvesting at Kundalahalli Lake, Bengaluru, improve local water quality and groundwater recharge levels across adjacent residential areas in East Bengaluru?&rdquo;
+              </blockquote>
+            </div>
+
+            <div class="relative z-10 pt-4 border-t border-white/20">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-200 mb-3">Modification Rationale:</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg bg-white/15 text-white text-xs font-medium">Scoped to Kundalahalli Lake Catchment</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/15 text-white text-xs font-medium">Defined Interventions (Diversion, Wetlands, RWH)</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/15 text-white text-xs font-medium">Measurable Water Quality &amp; Aquifer Depth</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 4: LITERATURE REVIEW & RESEARCH METHODOLOGY
+    =========================================== -->
+    <section id="research" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-wetland">Published Research &amp; Field Design</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-lake mt-2 mb-4">Literature Review &amp; Research Methodology</h2>
+        <p class="text-slate-600 text-base sm:text-lg">
+          Combining peer-reviewed wetland science, regulatory water board benchmarks, spatial GIS mapping, and primary community data collection.
+        </p>
+      </div>
+
+      <!-- Background Research Summary Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-lake/10 text-lake flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-flask-vial"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">IISc Wetlands Group</h3>
+              <p class="text-xs text-slate-500">Ramachandra et al., 2020</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Demonstrates that <strong>over 85%</strong> of Bengaluru&rsquo;s urban lakes suffer severe pollution from untreated domestic sewage and industrial runoff. Restored lakes with bio-remediation wetlands (using <em>Typha latifolia</em> &amp; water hyacinth) show marked improvements in Dissolved Oxygen (DO) and major drops in Chemical Oxygen Demand (COD).
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-alert flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-clipboard-check"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">KSPCB Monitoring Reports</h3>
+              <p class="text-xs text-slate-500">Regulatory Water Quality</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Indicates that physical desilting and bund construction expand rainwater retention capacity, but long-term ecological health relies strictly on <strong>continuous inlet sewage diversion</strong> and active <strong>Resident Welfare Association (RWA)</strong> oversight.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-wetland-light text-wetland flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-people-group"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">Citizen Science Initiatives</h3>
+              <p class="text-xs text-slate-500">Whitefield Rising &amp; MAPSAS</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Highlights that rejuvenated urban lakes function as essential percolation basins, elevating local aquifer water tables by <strong>30 to 60 feet within a 1-kilometer radius</strong> over 3 years post-restoration.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Tabbed Research & Data Collection Plan -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-14">
+        <div class="p-6 sm:p-8 border-b border-slate-200 bg-slate-50/70">
+          <h3 class="font-serif text-2xl font-bold text-lake mb-2">Interactive Research &amp; Data Collection Plan</h3>
+          <p class="text-sm text-slate-600">Select a data stream below to inspect its objective, collection methodology, tools, and geo-inquiry focus.</p>
+
+          <!-- Tabs -->
+          <div class="flex flex-wrap gap-2 mt-5" role="tablist">
+            <button data-tab="tab-water" class="research-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-lake text-white shadow-sm">
+              <i class="fa-solid fa-droplet mr-1.5"></i>1. Primary Water Quality
+            </button>
+            <button data-tab="tab-spatial" class="research-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-lake/40 hover:text-lake">
+              <i class="fa-solid fa-map-location-dot mr-1.5"></i>2. Spatial &amp; Drainage Map
+            </button>
+            <button data-tab="tab-survey" class="research-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-lake/40 hover:text-lake">
+              <i class="fa-solid fa-list-check mr-1.5"></i>3. Community Survey
+            </button>
+            <button data-tab="tab-secondary" class="research-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-lake/40 hover:text-lake">
+              <i class="fa-solid fa-book-open mr-1.5"></i>4. Secondary Reports &amp; Reliability
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab Panels -->
+        <div class="p-6 sm:p-8">
+          <!-- Tab 1 -->
+          <div id="tab-water" class="research-tab-panel grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-wetland">Geo-Inquiry Focus</span>
+              <h4 class="font-bold text-slate-900 text-lg mt-1 mb-3">Physical &amp; Chemical Water Quality Indicators</h4>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                <strong>Need to Know:</strong> What are the physical and chemical water quality indicators at Kundalahalli Lake&rsquo;s inlet, main body, and outlet?
+              </p>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                <strong>Why Needed:</strong> To evaluate whether lake water meets <strong>Class C/D inland water quality standards</strong> before and after recent interventions.
+              </p>
+            </div>
+            <div class="bg-mist rounded-xl p-5 border border-slate-200/80 space-y-3 text-sm">
+              <div>
+                <span class="font-bold text-lake block">Parameters Measured:</span>
+                <span class="text-slate-700">pH, Dissolved Oxygen (DO in mg/L), Turbidity (NTU), and Total Dissolved Solids (TDS in ppm).</span>
+              </div>
+              <div>
+                <span class="font-bold text-lake block">How Collected:</span>
+                <span class="text-slate-700">Field sampling at 3 designated points (inlet, wetland basin, outlet) paired with monthly KSPCB records.</span>
+              </div>
+              <div>
+                <span class="font-bold text-lake block">Tools Required:</span>
+                <span class="text-slate-700">Water quality field kit (pH meter, Secchi disk for transparency, DO titration kit, digital TDS meter).</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2 -->
+          <div id="tab-spatial" class="research-tab-panel hidden grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-wetland">Geo-Inquiry Focus</span>
+              <h4 class="font-bold text-slate-900 text-lg mt-1 mb-3">Spatial &amp; Drainage Mapping Data</h4>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                <strong>Need to Know:</strong> What are the primary point and non-point sources of pollution entering Kundalahalli Lake?
+              </p>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                <strong>Why Needed:</strong> To map stormwater inflow routes (<em>rajakaluves</em>), sewage bypass channels, and surface imperviousness (exceeding <strong>75% concrete cover</strong> in the catchment).
+              </p>
+            </div>
+            <div class="bg-mist rounded-xl p-5 border border-slate-200/80 space-y-3 text-sm">
+              <div>
+                <span class="font-bold text-lake block">Data Required:</span>
+                <span class="text-slate-700">Spatial GIS drain map of rajakaluve pathways, sewage overflow points, and land-use/land-cover (LULC) maps.</span>
+              </div>
+              <div>
+                <span class="font-bold text-lake block">How Collected:</span>
+                <span class="text-slate-700">Ground-truthing walk along incoming rajakaluves combined with satellite imagery analysis.</span>
+              </div>
+              <div>
+                <span class="font-bold text-lake block">Tools Required:</span>
+                <span class="text-slate-700">Smartphone GPS logger, OpenStreetMap, QGIS software / Google Earth Pro.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3 -->
+          <div id="tab-survey" class="research-tab-panel hidden grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-wetland">Geo-Inquiry Focus</span>
+              <h4 class="font-bold text-slate-900 text-lg mt-1 mb-3">Community Hydrological &amp; Stewardship Survey</h4>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                <strong>Need to Know:</strong> How has groundwater availability changed in adjacent residential zones, and what is the extent of community water harvesting adoption?
+              </p>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                <strong>Why Needed:</strong> To assess local water reliance (borewells vs. private tankers vs. municipal BWSSB supply), tanker costs, and civic engagement levels.
+              </p>
+            </div>
+            <div class="bg-mist rounded-xl p-5 border border-slate-200/80 space-y-3 text-sm">
+              <div>
+                <span class="font-bold text-lake block">Sample &amp; Metrics:</span>
+                <span class="text-slate-700">Survey response statistics from <strong>50 households</strong> on water sourcing, rainwater harvesting setup, lake cleanup involvement, and historical borewell yield depths.</span>
+              </div>
+              <div>
+                <span class="font-bold text-lake block">How Collected:</span>
+                <span class="text-slate-700">Digital survey distribution via Google Forms to nearby apartment residents plus structured field interviews with RWAs.</span>
+              </div>
+              <div>
+                <span class="font-bold text-lake block">Tools Required:</span>
+                <span class="text-slate-700">Structured online/offline survey questionnaires, smartphone/tablet.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4 -->
+          <div id="tab-secondary" class="research-tab-panel hidden grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-wetland">Benchmarking &amp; Validity</span>
+              <h4 class="font-bold text-slate-900 text-lg mt-1 mb-3">Secondary Hydrological Reports &amp; Data Evaluation</h4>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                <strong>Why Needed:</strong> To benchmark baseline historical groundwater and environmental trends over 5 years using accredited academic and regulatory archives (IISc, CGWB, KSPCB).
+              </p>
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-50 text-wetland text-xs font-bold border border-emerald-200">
+                <i class="fa-solid fa-shield-halved"></i>
+                Reliability Rating: High Validity &amp; Rigor
+              </div>
+            </div>
+            <div class="bg-mist rounded-xl p-5 border border-slate-200/80 space-y-3 text-sm">
+              <div>
+                <span class="font-bold text-lake block">Source Origin &amp; Recency:</span>
+                <span class="text-slate-700">Secondary reports from IISc, KSPCB &amp; CGWB (<strong>2020–2025</strong>) paired with primary field survey data collected in <strong>April–May 2026</strong>.</span>
+              </div>
+              <div>
+                <span class="font-bold text-lake block">Original Intent:</span>
+                <span class="text-slate-700">Regulatory compliance, academic assessment, and citizen science using calibrated instruments.</span>
+              </div>
+              <div>
+                <span class="font-bold text-lake block">Evaluation Summary:</span>
+                <span class="text-slate-700">Combining peer-reviewed studies with real-time field measurements and community surveys ensures both macro-level scientific rigor and micro-level contextual accuracy.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Community Experts & Organizations + Expandable Interview Questions -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7">
+          <h3 class="font-serif text-2xl font-bold text-lake mb-4">Community Experts &amp; Partner Organizations</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+              <div class="w-9 h-9 rounded-lg bg-wetland-light text-wetland flex items-center justify-center mb-3">
+                <i class="fa-solid fa-hands-holding-circle"></i>
+              </div>
+              <h4 class="font-bold text-slate-900 text-sm mb-1">Whitefield Rising</h4>
+              <p class="text-xs font-semibold text-wetland mb-2">Lake Care Cell</p>
+              <p class="text-xs text-slate-600 leading-relaxed">Civic citizen movement leading local environmental conservation and lake stewardship.</p>
+            </div>
+
+            <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+              <div class="w-9 h-9 rounded-lg bg-wetland-light text-wetland flex items-center justify-center mb-3">
+                <i class="fa-solid fa-seedling"></i>
+              </div>
+              <h4 class="font-bold text-slate-900 text-sm mb-1">MAPSAS Trust</h4>
+              <p class="text-xs font-semibold text-wetland mb-2">Restoration NGO</p>
+              <p class="text-xs text-slate-600 leading-relaxed">Mehar Anjaneya Prashanth Sanjeevini Trust specializing in urban lake restoration and wetland bio-engineering.</p>
+            </div>
+
+            <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+              <div class="w-9 h-9 rounded-lg bg-wetland-light text-wetland flex items-center justify-center mb-3">
+                <i class="fa-solid fa-microscope"></i>
+              </div>
+              <h4 class="font-bold text-slate-900 text-sm mb-1">IISc Research Group</h4>
+              <p class="text-xs font-semibold text-wetland mb-2">Dr. T.V. Ramachandra</p>
+              <p class="text-xs text-slate-600 leading-relaxed">Energy &amp; Wetlands Research Group focusing on Bengaluru&rsquo;s urban waterbodies.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expandable Sample Interview Questions -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <button id="interview-toggle" aria-expanded="true" class="w-full px-6 py-4 flex items-center justify-between bg-slate-50 hover:bg-slate-100 transition-colors text-left">
+            <span class="font-serif font-bold text-lake text-base flex items-center gap-2">
+              <i class="fa-solid fa-comments text-wetland"></i>
+              Sample Expert Interview Questions
+            </span>
+            <i id="interview-chevron" class="fa-solid fa-chevron-up text-slate-500 transition-transform"></i>
+          </button>
+          <div id="interview-content" class="p-6 space-y-3.5 text-sm text-slate-700">
+            <div class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-lake text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <p>What were the core engineering design features implemented for sewage diversion at Kundalahalli Lake?</p>
+            </div>
+            <div class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-lake text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <p>How effective has the constructed bio-remediation wetland been in processing organic pollutant loads?</p>
+            </div>
+            <div class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-lake text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <p>What quantitative changes in local borewell recharge have been recorded by surrounding apartment communities?</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 5: INTERACTIVE DIGITAL STORYMAP
+    =========================================== -->
+    <section id="storymap" class="py-16 lg:py-24 bg-lake-dark text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald-300">Interactive Digital StoryMap</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2 mb-3">Kundalahalli Lake Catchment Schematic</h2>
+            <p class="text-teal-100/85 text-sm sm:text-base">
+              Click any of the 4 numbered hotspots on the ecosystem diagram below to inspect stormwater flow pathways, bio-remediation zones, and residential groundwater recharge impacts.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-amber-300"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Pollution Risk</span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-emerald-300"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>Bio-Filter</span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-sky-300"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>Water Recovery</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Interactive SVG Diagram -->
+          <div class="lg:col-span-7 bg-slate-900/60 border border-white/15 rounded-2xl p-4 sm:p-6 shadow-xl">
+            <svg viewBox="0 0 680 420" class="w-full h-auto select-none" role="img" aria-label="Interactive schematic of Kundalahalli Lake Catchment">
+              <!-- Background Catchment (>75% Impervious Urban Zone) -->
+              <rect x="0" y="0" width="680" height="420" rx="16" fill="#0B2933" />
+
+              <!-- Subtle Urban Grid representing >75% Impervious Concrete -->
+              <g opacity="0.14" stroke="#94A3B8" stroke-width="1">
+                <line x1="0" y1="60" x2="680" y2="60" />
+                <line x1="0" y1="120" x2="680" y2="120" />
+                <line x1="0" y1="180" x2="680" y2="180" />
+                <line x1="0" y1="240" x2="680" y2="240" />
+                <line x1="0" y1="300" x2="680" y2="300" />
+                <line x1="0" y1="360" x2="680" y2="360" />
+                <line x1="110" y1="0" x2="110" y2="420" />
+                <line x1="220" y1="0" x2="220" y2="420" />
+                <line x1="330" y1="0" x2="330" y2="420" />
+                <line x1="440" y1="0" x2="440" y2="420" />
+                <line x1="550" y1="0" x2="550" y2="420" />
+              </g>
+
+              <!-- 500m-1km Residential Recharge Halo -->
+              <ellipse cx="420" cy="215" rx="225" ry="175" fill="#2E7D6B" fill-opacity="0.12" stroke="#34D399" stroke-width="1.5" stroke-dasharray="6 6" />
+              <text x="485" y="65" fill="#6EE7B7" font-size="11" font-weight="600" letter-spacing="0.5">500m–1km RECHARGE ZONE</text>
+
+              <!-- Incoming Unlined Rajakaluve (Stormwater Drain) -->
+              <path d="M 20 140 Q 95 155 165 190" fill="none" stroke="#F59E0B" stroke-width="14" stroke-linecap="round" opacity="0.85" />
+              <path d="M 20 140 Q 95 155 165 190" fill="none" stroke="#FEF3C7" stroke-width="2" stroke-dasharray="8 6" />
+              <text x="24" y="118" fill="#FCD34D" font-size="11" font-weight="700">RAJAKALUVE INLET</text>
+
+              <!-- Sewage Diversion Bypass Channel -->
+              <path d="M 120 168 Q 160 320 350 370 L 620 370" fill="none" stroke="#EA580C" stroke-width="6" stroke-dasharray="5 5" opacity="0.8" />
+              <text x="190" y="388" fill="#FDBA74" font-size="10" font-weight="600">SEWAGE DIVERSION BYPASS CHANNEL &rarr;</text>
+
+              <!-- Sedimentation Trap & Constructed Wetland -->
+              <path d="M 160 175 C 195 145, 255 145, 275 185 C 285 215, 270 265, 225 270 C 180 275, 145 225, 160 175 Z" fill="#1E6B5A" stroke="#34D399" stroke-width="2.5" />
+              <!-- Stylized Typha Reeds -->
+              <g stroke="#6EE7B7" stroke-width="2" stroke-linecap="round">
+                <line x1="195" y1="230" x2="195" y2="205" />
+                <line x1="205" y1="235" x2="208" y2="202" />
+                <line x1="218" y1="228" x2="216" y2="198" />
+                <line x1="232" y1="235" x2="236" y2="208" />
+              </g>
+              <text x="172" y="292" fill="#A7F3D0" font-size="10" font-weight="700">BIO-REMEDIATION WETLAND</text>
+
+              <!-- Main Kundalahalli Lake Basin -->
+              <path d="M 275 170 C 330 110, 480 105, 535 165 C 585 220, 540 315, 440 325 C 345 335, 270 285, 270 220 Z" fill="#0F6B82" stroke="#38BDF8" stroke-width="2.5" />
+              <!-- Subtle Water Ripples -->
+              <path d="M 355 190 Q 385 180 415 190 T 475 190" fill="none" stroke="#7DD3FC" stroke-width="1.5" opacity="0.5" />
+              <path d="M 340 240 Q 380 230 420 240 T 490 240" fill="none" stroke="#7DD3FC" stroke-width="1.5" opacity="0.5" />
+              <text x="362" y="218" fill="#E0F2FE" font-size="13" font-weight="700" letter-spacing="0.5">KUNDALAHALLI LAKE</text>
+              <text x="372" y="234" fill="#BAE6FD" font-size="10">Class E &rarr; Class D Recovery</text>
+
+              <!-- Residential Apartment Clusters (Right/Top) -->
+              <g fill="#334155" stroke="#94A3B8" stroke-width="1.2">
+                <rect x="565" y="105" width="26" height="36" rx="3" />
+                <rect x="598" y="120" width="24" height="30" rx="3" />
+                <rect x="575" y="255" width="28" height="38" rx="3" />
+                <rect x="610" y="240" width="24" height="32" rx="3" />
+              </g>
+
+              <!-- HOTSPOT 1: Rajakaluve & Sewage Diversion -->
+              <g class="hotspot-group" data-hotspot="1">
+                <circle cx="115" cy="162" r="22" fill="#F59E0B" opacity="0.25" class="hotspot-pulse" />
+                <circle cx="115" cy="162" r="15" fill="#D97706" stroke="#FFFFFF" stroke-width="2.5" />
+                <text x="115" y="167" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">1</text>
+              </g>
+
+              <!-- HOTSPOT 2: Constructed Wetland -->
+              <g class="hotspot-group" data-hotspot="2">
+                <circle cx="220" cy="210" r="22" fill="#10B981" opacity="0.25" class="hotspot-pulse" />
+                <circle cx="220" cy="210" r="15" fill="#2E7D6B" stroke="#FFFFFF" stroke-width="2.5" />
+                <text x="220" y="215" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">2</text>
+              </g>
+
+              <!-- HOTSPOT 3: Main Lake Basin -->
+              <g class="hotspot-group" data-hotspot="3">
+                <circle cx="425" cy="165" r="22" fill="#38BDF8" opacity="0.25" class="hotspot-pulse" />
+                <circle cx="425" cy="165" r="15" fill="#0284C7" stroke="#FFFFFF" stroke-width="2.5" />
+                <text x="425" y="170" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">3</text>
+              </g>
+
+              <!-- HOTSPOT 4: Residential Recharge Zone -->
+              <g class="hotspot-group" data-hotspot="4">
+                <circle cx="585" cy="195" r="22" fill="#34D399" opacity="0.25" class="hotspot-pulse" />
+                <circle cx="585" cy="195" r="15" fill="#059669" stroke="#FFFFFF" stroke-width="2.5" />
+                <text x="585" y="200" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">4</text>
+              </g>
+            </svg>
+
+            <!-- Quick Selector Pills below SVG for easy mobile tapping -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4">
+              <button data-hotspot="1" class="storymap-pill px-3 py-2 rounded-lg text-xs font-semibold bg-amber-500/20 border border-amber-400/50 text-amber-200 hover:bg-amber-500/30 transition-colors">1. Rajakaluve Inlet</button>
+              <button data-hotspot="2" class="storymap-pill px-3 py-2 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-teal-100 hover:bg-white/15 transition-colors">2. Bio-Wetland</button>
+              <button data-hotspot="3" class="storymap-pill px-3 py-2 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-teal-100 hover:bg-white/15 transition-colors">3. Main Lake Basin</button>
+              <button data-hotspot="4" class="storymap-pill px-3 py-2 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-teal-100 hover:bg-white/15 transition-colors">4. Recharge Zone</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Info Panel -->
+          <div class="lg:col-span-5 bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+            <div id="storymap-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-alert text-xs font-bold uppercase tracking-wider mb-4">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <span>Zone 1 &bull; Pollution Entry &amp; Bypass</span>
+            </div>
+            <h3 id="storymap-title" class="font-serif text-2xl font-bold text-lake mb-3">
+              Unlined Rajakaluve Inlet &amp; Sewage Diversion
+            </h3>
+            <p id="storymap-desc" class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+              Incoming stormwater drains (rajakaluves) historically carried untreated municipal sewage directly into the lake. Engineered diversion channels now bypass dry-weather sewage, though non-point source runoff during monsoon storm surges remains the primary ecological vulnerability.
+            </p>
+            <div id="storymap-metrics" class="space-y-3 border-t border-slate-200 pt-5">
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-slate-500 font-medium">Primary Vulnerability</span>
+                <span class="font-bold text-alert">Storm Surge Runoff</span>
+              </div>
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-slate-500 font-medium">Engineering Control</span>
+                <span class="font-bold text-lake">Inlet Sewage Bypass</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 6: SYNTHESIZED DATA & FINDINGS DASHBOARD
+    =========================================== -->
+    <section id="findings" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-wetland">Synthesized Evidence</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-lake mt-2 mb-4">Data &amp; Findings Dashboard</h2>
+        <p class="text-slate-600 text-base sm:text-lg">
+          Quantitative ecological recovery and household water security outcomes synthesized from IISc studies, KSPCB monitoring, and primary April 2026 field surveys.
+        </p>
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+        <!-- Chart 1: Dissolved Oxygen Recovery -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="font-bold text-slate-900 text-lg">Dissolved Oxygen Recovery</h3>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-wetland">IISc Data</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">Pre- vs. Post-Bio-Remediation (mg/L)</p>
+            <div class="h-56 w-full relative">
+              <canvas id="doChart"></canvas>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 mt-4 pt-3 border-t border-slate-100">
+            Constructed wetlands raised DO from hypoxic levels (<strong>&lt;1.5 mg/L</strong>) to healthy aquatic levels (<strong>4.8 mg/L</strong>).
+          </p>
+        </div>
+
+        <!-- Chart 2: Catchment Land Cover & TSS Reduction -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="font-bold text-slate-900 text-lg">Catchment Imperviousness</h3>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-alert">Satellite LULC</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">Concrete Cover vs. Pervious/Green Surface</p>
+            <div class="h-44 w-full relative">
+              <canvas id="landCoverChart"></canvas>
+            </div>
+          </div>
+          <!-- 62% TSS Reduction Gauge -->
+          <div class="mt-4 pt-4 border-t border-slate-100">
+            <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+              <span class="text-slate-700">Total Suspended Solids (TSS) Reduction</span>
+              <span class="text-wetland">Up to 62%</span>
+            </div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-lake to-wetland rounded-full" style="width: 62%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart 3: Community Impact Metrics & Class Upgrade -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="font-bold text-slate-900 text-lg">Community &amp; Class Upgrade</h3>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-50 text-lake">Survey 2026</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-5">50-Household Survey &amp; KSPCB Water Class</p>
+
+            <!-- Class E -> Class D Badge -->
+            <div class="bg-mist rounded-xl p-4 border border-slate-200/80 mb-5 text-center">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-2">KSPCB Water Quality Classification</span>
+              <div class="flex items-center justify-center gap-3">
+                <span class="px-3 py-1.5 rounded-lg bg-amber-100 text-alert font-bold text-sm">Class E<span class="block text-[10px] font-normal">Unfit for Life</span></span>
+                <i class="fa-solid fa-arrow-right text-slate-400"></i>
+                <span class="px-3 py-1.5 rounded-lg bg-wetland text-white font-bold text-sm">Class D<span class="block text-[10px] font-normal text-emerald-100">Wildlife Propagation</span></span>
+              </div>
+            </div>
+
+            <!-- Key Survey Bars -->
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-700">Households (&lt;500m) Reporting 35–50 ft Rise</span>
+                  <span class="text-lake font-bold">74%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-lake rounded-full" style="width: 74%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-700">Post-Monsoon Water Tanker Cost Drop</span>
+                  <span class="text-wetland font-bold">20–30%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-wetland rounded-full" style="width: 30%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-500 mt-4 pt-3 border-t border-slate-100">
+            Measured over a 3-year post-restoration window across adjacent apartments.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Synthesized Sources Attribution Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-xl p-4 border border-slate-200/80 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-lg bg-lake text-white text-xs font-bold flex items-center justify-center shrink-0">S1</span>
+          <div class="text-xs">
+            <strong class="text-slate-900 block">IISc Bio-Remediation Studies (2021–2024)</strong>
+            <span class="text-slate-600">Sedimentation traps &amp; constructed wetlands cut TSS by up to 62% and raised DO to 4.8 mg/L.</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl p-4 border border-slate-200/80 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-lg bg-wetland text-white text-xs font-bold flex items-center justify-center shrink-0">S2</span>
+          <div class="text-xs">
+            <strong class="text-slate-900 block">Primary Community Survey (April 2026)</strong>
+            <span class="text-slate-600">74% of households within 500m saw 35–50 ft water table rise; 20–30% drop in tanker spend.</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl p-4 border border-slate-200/80 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-lg bg-alert text-white text-xs font-bold flex items-center justify-center shrink-0">S3</span>
+          <div class="text-xs">
+            <strong class="text-slate-900 block">KSPCB &amp; Satellite LULC (2022–2025)</strong>
+            <span class="text-slate-600">&gt;75% impervious catchment cover; water quality upgraded from Class E to Class D.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 7: ANALYSIS, CONCLUSIONS, LIMITATIONS, REFLECTION & REFERENCES
+    =========================================== -->
+    <section id="analysis" class="py-16 lg:py-24 bg-white border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-wetland">Synthesis &amp; Reflection</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-lake mt-2 mb-4">Analysis, Conclusions &amp; References</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+          <!-- Spatial Analysis & Key Conclusion -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="bg-mist rounded-2xl p-6 sm:p-8 border border-slate-200/80">
+              <h3 class="font-serif text-xl font-bold text-lake mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-magnifying-glass-chart text-wetland"></i>
+                Spatial Analysis &amp; Key Conclusion
+              </h3>
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-4">
+                Spatial overlay analysis demonstrates a <strong>strong positive correlation</strong> between proximity to the restored Kundalahalli Lake basin and groundwater recharge efficiency. The constructed wetland acts as an effective natural bio-filter, substantially improving water clarity and oxygenation.
+              </p>
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-4">
+                However, spatial mapping also reveals that <strong>non-point source pollution entering through unlined rajakaluves during storm surges</strong> remains the primary vulnerability.
+              </p>
+              <div class="p-4 rounded-xl bg-white border-l-4 border-wetland text-sm text-slate-700">
+                <strong>Takeaway:</strong> Rejuvenating Kundalahalli Lake through sewage diversion, constructed wetlands, and community monitoring significantly enhances local groundwater recharge and restores freshwater biodiversity—offering a <strong>scalable model for urban climate resilience</strong>.
+              </div>
+            </div>
+
+            <!-- Student Reflection Quote Block -->
+            <div class="bg-lake text-white rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+              <i class="fa-solid fa-quote-right absolute bottom-4 right-6 text-6xl text-white/10"></i>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-300 block mb-2">Student Reflection on the Process</span>
+              <blockquote class="font-serif italic text-base sm:text-lg text-teal-50 leading-relaxed relative z-10">
+                &ldquo;Through this Geo-Inquiry project, I developed strong spatial thinking and environmental data analysis skills. A major challenge was coordinating interviews and gathering accurate borewell data from multiple residential welfare associations. I realized the power of community-driven environmental stewardship.&rdquo;
+              </blockquote>
+            </div>
+          </div>
+
+          <!-- Limitations & Communication Package -->
+          <div class="lg:col-span-5 space-y-6">
+            <!-- Limitations Box -->
+            <div class="bg-amber-50/70 rounded-2xl p-6 border border-amber-200">
+              <h3 class="font-serif text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-circle-info text-alert"></i>
+                Study Limitations
+              </h3>
+              <ul class="space-y-2.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-clock text-alert mt-1 text-xs"></i>
+                  <span>Conducted within a restricted <strong>6-month time frame</strong>.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-vial-circle-check text-alert mt-1 text-xs"></i>
+                  <span>Long-term <strong>heavy metal testing</strong> was not feasible.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-users text-alert mt-1 text-xs"></i>
+                  <span>Survey sample size (<strong>50 households</strong>) represents a specific localized cross-section.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Communication Package Note -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+              <h3 class="font-serif text-lg font-bold text-lake mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-bullhorn text-wetland"></i>
+                Multi-Media Communication Package
+              </h3>
+              <p class="text-sm text-slate-600 mb-4">To share these findings effectively with local stakeholders, the project is structured into two deliverables:</p>
+              <div class="space-y-3 text-sm">
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-mist">
+                  <i class="fa-solid fa-map text-lake mt-0.5"></i>
+                  <div>
+                    <strong class="text-slate-900 block">Interactive Digital StoryMap &amp; Infographic</strong>
+                    <span class="text-xs text-slate-600">Mapping stormwater flow pathways, pollution hotspots, and groundwater recharge zones.</span>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-mist">
+                  <i class="fa-solid fa-display text-wetland mt-0.5"></i>
+                  <div>
+                    <strong class="text-slate-900 block">Community Presentation Deck</strong>
+                    <span class="text-xs text-slate-600">Designed for Resident Welfare Association (RWA) meetings and school assemblies.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Academic References -->
+        <div class="bg-mist rounded-2xl p-6 sm:p-8 border border-slate-200/80">
+          <h3 class="font-serif text-xl font-bold text-lake mb-4">Academic &amp; Institutional References</h3>
+          <ol class="list-decimal list-inside space-y-2.5 text-sm text-slate-700 leading-relaxed">
+            <li>Ramachandra, T. V., Asulabha, K. S., Saini, G., &amp; Vinay, S. (2020). <em>Ecosystem Services of Bengaluru Wetlands: Rejuvenation and Sustainable Management.</em> Energy and Wetlands Research Group, IISc, Bangalore.</li>
+            <li>Karnataka State Pollution Control Board (KSPCB). (2023). <em>Monthly Water Quality Status of Waterbodies in Bengaluru Urban.</em></li>
+            <li>Central Ground Water Board (CGWB). (2022). <em>Dynamic Groundwater Resources of India &ndash; Karnataka Report.</em></li>
+            <li>Whitefield Rising. (2022). <em>Kundalahalli Lake Rejuvenation: A Community Science &amp; Urban Water Case Study.</em></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="bg-lake-dark text-teal-100/80 py-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="flex items-center gap-2.5">
+        <i class="fa-solid fa-water text-emerald-400"></i>
+        <span class="font-serif font-bold text-white">Kundalahalli Lake Sustainability Case Study</span>
+      </div>
+      <p class="text-xs text-teal-200/70 text-center sm:text-right">
+        East Bengaluru Geo-Inquiry Project &bull; UN SDG 6 &amp; SDG 11 &bull; Citizen Science &amp; Urban Water Security
+      </p>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Mobile Navigation Toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+
+      // 2. Research & Data Collection Plan Tabs
+      const tabButtons = document.querySelectorAll('.research-tab-btn');
+      const tabPanels = document.querySelectorAll('.research-tab-panel');
+
+      tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-tab');
+
+          // Reset all buttons
+          tabButtons.forEach(b => {
+            b.classList.remove('bg-lake', 'text-white', 'shadow-sm');
+            b.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+          });
+
+          // Activate clicked button
+          btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+          btn.classList.add('bg-lake', 'text-white', 'shadow-sm');
+
+          // Toggle panels
+          tabPanels.forEach(panel => {
+            if (panel.id === targetId) {
+              panel.classList.remove('hidden');
+              panel.classList.add('grid');
+            } else {
+              panel.classList.add('hidden');
+              panel.classList.remove('grid');
+            }
+          });
+        });
+      });
+
+      // 3. Expandable Sample Interview Questions
+      const interviewToggle = document.getElementById('interview-toggle');
+      const interviewContent = document.getElementById('interview-content');
+      const interviewChevron = document.getElementById('interview-chevron');
+
+      interviewToggle.addEventListener('click', () => {
+        const isHidden = interviewContent.classList.toggle('hidden');
+        interviewToggle.setAttribute('aria-expanded', !isHidden);
+        interviewChevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+
+      // 4. Interactive Digital StoryMap Hotspots
+      const storyMapData = {
+        1: {
+          badge: 'Zone 1 • Pollution Entry & Bypass',
+          badgeClass: 'bg-amber-100 text-alert',
+          icon: 'fa-triangle-exclamation',
+          title: 'Unlined Rajakaluve Inlet & Sewage Diversion',
+          desc: 'Incoming stormwater drains (rajakaluves) historically carried untreated municipal sewage directly into the lake. Engineered diversion channels now bypass dry-weather sewage, though non-point source runoff during monsoon storm surges remains the primary ecological vulnerability.',
+          metrics: [
+            { label: 'Primary Vulnerability', value: 'Storm Surge Runoff', color: 'text-alert' },
+            { label: 'Engineering Control', value: 'Inlet Sewage Bypass', color: 'text-lake' }
+          ]
+        },
+        2: {
+          badge: 'Zone 2 • Natural Bio-Filter',
+          badgeClass: 'bg-wetland-light text-wetland',
+          icon: 'fa-seedling',
+          title: 'Sedimentation Traps & Constructed Wetland',
+          desc: 'Before stormwater enters the main basin, sedimentation traps settle heavy silt and constructed bio-remediation wetlands planted with Typha latifolia and water hyacinth naturally filter organic nutrient loads and reduce Chemical Oxygen Demand (COD).',
+          metrics: [
+            { label: 'TSS Reduction', value: 'Up to 62% Drop', color: 'text-wetland' },
+            { label: 'Key Bio-Filter Species', value: 'Typha latifolia & Hyacinth', color: 'text-lake' }
+          ]
+        },
+        3: {
+          badge: 'Zone 3 • Ecological Recovery',
+          badgeClass: 'bg-sky-100 text-lake',
+          icon: 'fa-water',
+          title: 'Main Lake Basin & Aeration Zone',
+          desc: 'Following desilting, bund strengthening, and continuous aeration, the main Kundalahalli Lake basin transitioned from severely polluted Class E water (unfit for life) to Class D (suitable for wildlife propagation and fisheries).',
+          metrics: [
+            { label: 'Dissolved Oxygen (DO)', value: '<1.5 → 4.8 mg/L', color: 'text-wetland' },
+            { label: 'KSPCB Water Class', value: 'Class E → Class D', color: 'text-lake' }
+          ]
+        },
+        4: {
+          badge: 'Zone 4 • Community Aquifer Impact',
+          badgeClass: 'bg-emerald-100 text-emerald-800',
+          icon: 'fa-house-flood-water',
+          title: '500m–1km Residential Recharge Zone',
+          desc: 'Despite >75% impervious concrete cover across the urban catchment, the rejuvenated lake acts as a vital percolation basin. Paired with decentralized rainwater harvesting, adjacent apartments report major borewell recovery and lower summer tanker costs.',
+          metrics: [
+            { label: 'Water Table Rise (74% homes)', value: '35–50 ft (3 yrs)', color: 'text-wetland' },
+            { label: 'Post-Monsoon Tanker Spend', value: '20–30% Reduction', color: 'text-lake' }
+          ]
+        }
+      };
+
+      const badgeEl = document.getElementById('storymap-badge');
+      const titleEl = document.getElementById('storymap-title');
+      const descEl = document.getElementById('storymap-desc');
+      const metricsEl = document.getElementById('storymap-metrics');
+      const pills = document.querySelectorAll('.storymap-pill');
+
+      function updateStoryMap(id) {
+        const data = storyMapData[id];
+        if (!data) return;
+
+        badgeEl.className = `inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4 ${data.badgeClass}`;
+        badgeEl.innerHTML = `<i class="fa-solid ${data.icon}"></i><span>${data.badge}</span>`;
+        titleEl.textContent = data.title;
+        descEl.textContent = data.desc;
+
+        metricsEl.innerHTML = data.metrics.map(m => `
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-slate-500 font-medium">${m.label}</span>
+            <span class="font-bold ${m.color}">${m.value}</span>
+          </div>
+        `).join('');
+
+        // Highlight active pill
+        pills.forEach(p => {
+          if (p.getAttribute('data-hotspot') === String(id)) {
+            p.className = 'storymap-pill px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-500/25 border border-emerald-400 text-white transition-colors';
+          } else {
+            p.className = 'storymap-pill px-3 py-2 rounded-lg text-xs font-semibold bg-white/5 border border-white/15 text-teal-100 hover:bg-white/15 transition-colors';
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-hotspot]').forEach(el => {
+        el.addEventListener('click', () => {
+          updateStoryMap(el.getAttribute('data-hotspot'));
+        });
+      });
+
+      // 5. Initialize Chart.js Visualizations
+      try {
+        // Chart 1: Dissolved Oxygen Recovery
+        const doCtx = document.getElementById('doChart').getContext('2d');
+        new Chart(doCtx, {
+          type: 'bar',
+          data: {
+            labels: ['Pre-Restoration', 'Post-Wetland'],
+            datasets: [{
+              label: 'Dissolved Oxygen (mg/L)',
+              data: [1.4, 4.8],
+              backgroundColor: ['#D97706', '#2E7D6B'],
+              borderRadius: 8,
+              barThickness: 44
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => ctx.dataIndex === 0 ? ' < 1.5 mg/L (Hypoxic)' : ' 4.8 mg/L (Recovered)'
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 6,
+                title: { display: true, text: 'mg/L', font: { size: 11 } },
+                grid: { color: '#F1F5F9' }
+              },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+
+        // Chart 2: Catchment Land Cover Doughnut
+        const landCtx = document.getElementById('landCoverChart').getContext('2d');
+        new Chart(landCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['Impervious Concrete (>75%)', 'Pervious / Green / Water (<25%)'],
+            datasets: [{
+              data: [76, 24],
+              backgroundColor: ['#D97706', '#2E7D6B'],
+              borderWidth: 2,
+              borderColor: '#FFFFFF'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '64%',
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { boxWidth: 12, font: { size: 11 } }
+              }
+            }
+          }
+        });
+      } catch (err) {
+        console.error('Chart initialization error:', err);
+      }
+    });
+  </script>
+</body>
+</html>
